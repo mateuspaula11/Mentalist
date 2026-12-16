@@ -1,0 +1,31 @@
+# Dependencies and build output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+coverage/
+*.tsbuildinfo
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+**/id_rsa
+**/id_rsa_*
+**/id_ed25519
+**/id_ed25519_*
+secrets/
+
+# Generated Prisma client
+apps/api/src/generated/prisma/
+
+# Logs and local tooling
+*.log
+.DS_Store
+.vscode/
+.idea/

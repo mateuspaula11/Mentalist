@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Note {
+  id              String   @id @default(cuid())
+  title           String?  @db.VarChar(180)
+  contentMarkdown String   @db.Text
+  tags            String[] @default([])
+  metadata        Json?    @db.JsonB
+  x               Float    @default(0)
+  y               Float    @default(0)
+  color           String   @default("#FFF4B8") @db.VarChar(7)
+  rotation        Float    @default(0)
+  createdAt       DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([updatedAt])
+  @@map("notes")
+}
